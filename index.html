@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G0468: Access Control</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- START SCREEN -->
+    <section id="start-screen" class="screen start-screen" aria-labelledby="game-title">
+      <div class="start-card">
+        <header class="start-header">
+          <div class="sector-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>CYBER DEFENSE OPERATIONS // NODE G0468</span>
+          </div>
+          <h1 id="game-title" class="game-title">G0468: Access Control</h1>
+          <p class="subtitle">Identity &amp; Perimeter Security Simulation</p>
+        </header>
+
+        <div class="briefing-grid">
+          <article class="panel objective-panel">
+            <div class="panel-header">
+              <span class="panel-tag">MISSION OBJECTIVE</span>
+            </div>
+            <p class="objective-text">
+              As the facility&rsquo;s <strong>Security Administrator</strong>, your mission is to
+              <strong>assign the correct permissions</strong> to incoming users and network devices.
+              Grant authorized targets the exact access they require while keeping
+              unauthorized nodes locked out to prevent <strong>security gaps</strong>.
+            </p>
+            <div class="status-legend">
+              <div class="legend-item">
+                <span class="legend-dot cyan" aria-hidden="true"></span>
+                <span>Authorized Targets</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot amber" aria-hidden="true"></span>
+                <span>Permission Tiers</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot slate" aria-hidden="true"></span>
+                <span>Static Firewalls</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel controls-panel">
+            <div class="panel-header">
+              <span class="panel-tag">CONTROLS</span>
+            </div>
+            <ul class="controls-list">
+              <li>
+                <span class="control-key">LEFT CLICK</span>
+                <span class="control-desc">Select a user or device target on the network grid.</span>
+              </li>
+              <li>
+                <span class="control-key">LEFT CLICK</span>
+                <span class="control-desc">Choose a permission option from the console dock to assign access.</span>
+              </li>
+              <li>
+                <span class="control-key">INSPECT</span>
+                <span class="control-desc">Review target roles and route paths around static obstacles.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <footer class="start-actions">
+          <button id="start-game-btn" class="btn-primary" type="button">
+            <span>Start Game</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="game-screen" class="screen game-screen hidden" aria-label="Game Workspace">
+      <header class="hud-bar" aria-label="Security HUD">
+        <div class="hud-brand">
+          <span class="hud-brand-code">G0468</span>
+          <span class="hud-brand-name">ACCESS CONTROL</span>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="hud-item">
+            <span class="hud-label">LEVEL</span>
+            <span id="hud-level" class="hud-value">01 &mdash; Static Check</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">SECURED</span>
+            <span id="hud-secured" class="hud-value mono">0 / 4</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">REMAINING</span>
+            <span id="hud-remaining" class="hud-value mono">4</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value mono">0000</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">TIMER</span>
+            <span id="hud-timer" class="hud-value mono">01:00</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">STATUS</span>
+            <span id="hud-status" class="hud-status-pill status-standby">
+              <span class="status-indicator" aria-hidden="true"></span>
+              <span id="hud-status-text">STANDBY</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="restart-level-btn" class="btn-secondary" type="button">
+            Restart Level
+          </button>
+          <button id="back-to-menu-btn" class="btn-secondary" type="button">
+            Back to Start
+          </button>
+        </div>
+      </header>
+
+      <div class="hud-objective-bar" aria-live="polite">
+        <span class="objective-bar-tag">OBJECTIVE</span>
+        <span id="hud-objective" class="objective-bar-text">
+          Assign exact permissions to all 4 targets without creating security gaps before time runs out.
+        </span>
+      </div>
+
+      <main class="canvas-stage">
+        <div class="canvas-frame">
+          <canvas id="game-canvas" width="1120" height="600">
+            Your browser does not support HTML5 Canvas.
+          </canvas>
+
+          <!-- LEVEL 1 WIN OVERLAY -->
+          <div id="win-overlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+            <div class="result-card result-win">
+              <div class="result-badge win-badge">LEVEL 01 COMPLETE // PERIMETER SECURED</div>
+              <h2 id="win-title" class="result-title">Access Control Verified</h2>
+              <p class="result-desc">
+                All users and network devices have been assigned their exact required permissions with zero remaining security gaps.
+              </p>
+              <div class="result-stats">
+                <div class="stat-box">
+                  <span class="stat-label">FINAL SCORE</span>
+                  <span id="win-score" class="stat-value mono">0400</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">TIME LEFT</span>
+                  <span id="win-time" class="stat-value mono">00:42</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">SECURED</span>
+                  <span id="win-secured" class="stat-value mono">4 / 4</span>
+                </div>
+              </div>
+              <div class="result-actions">
+                <button id="win-restart-btn" class="btn-secondary result-btn" type="button">
+                  Restart Level
+                </button>
+                <button id="win-continue-btn" class="btn-primary result-btn" type="button">
+                  <span>Continue</span>
+                  <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEVEL 1 LOSE / LEVEL 2 LOSE OVERLAY -->
+          <div id="lose-overlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lose-title">
+            <div class="result-card result-lose">
+              <div id="lose-badge" class="result-badge lose-badge">TIME EXPIRED // SECURITY INCOMPLETE</div>
+              <h2 id="lose-title" class="result-title">Lockdown Triggered</h2>
+              <p id="lose-desc" class="result-desc">
+                The security task was not completed in time. Unsecured targets remained exposed when the countdown reached zero.
+              </p>
+              <div class="result-stats">
+                <div class="stat-box">
+                  <span class="stat-label">FINAL SCORE</span>
+                  <span id="lose-score" class="stat-value mono">0100</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">SECURED</span>
+                  <span id="lose-secured" class="stat-value mono">1 / 4</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">REMAINING</span>
+                  <span id="lose-remaining" class="stat-value mono">3</span>
+                </div>
+              </div>
+              <div class="result-actions">
+                <button id="lose-restart-btn" class="btn-primary result-btn" type="button">
+                  Restart Level
+                </button>
+                <button id="lose-menu-btn" class="btn-secondary result-btn" type="button">
+                  Back to Start
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- FINAL VICTORY OVERLAY (LEVEL 2 COMPLETE) -->
+          <div id="final-win-overlay" class="result-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="final-win-title">
+            <div class="result-card result-win">
+              <div class="result-badge win-badge">LEVEL 02 COMPLETE // DUAL ACCESS VERIFIED</div>
+              <h2 id="final-win-title" class="result-title">Final Victory</h2>
+              <p class="result-desc">
+                All simultaneous targets are secured and dynamic security hazards have been mitigated without a breach.
+              </p>
+              <div class="result-stats">
+                <div class="stat-box">
+                  <span class="stat-label">FINAL SCORE</span>
+                  <span id="final-win-score" class="stat-value mono">0300</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">TIME LEFT</span>
+                  <span id="final-win-time" class="stat-value mono">00:48</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">STATUS</span>
+                  <span id="final-win-status" class="stat-value mono">SAFE</span>
+                </div>
+              </div>
+              <div class="result-actions">
+                <button id="final-restart-btn" class="btn-secondary result-btn" type="button">
+                  Restart Level
+                </button>
+                <button id="final-menu-btn" class="btn-primary result-btn" type="button">
+                  <span>Back to Start</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
